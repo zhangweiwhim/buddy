@@ -1,0 +1,68 @@
+[package]
+name = "cyber-buddy"
+version = "0.1.0"
+edition = "2021"
+description = "Cyberpunk desktop pet built with egui"
+
+[features]
+default = ["desktop"]
+desktop = ["tray", "hotkey", "autostart", "keyring", "audio", "dialogs"]
+tray = ["dep:tray-icon"]
+hotkey = ["dep:global-hotkey"]
+autostart = ["dep:auto-launch"]
+keyring = ["dep:keyring"]
+audio = ["dep:rodio"]
+dialogs = ["dep:rfd"]
+embedded = []
+
+[dependencies]
+buddy-core = { path = "../buddy-core" }
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+egui = "0.29"
+tray-icon = { version = "0.19", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+dirs = "5"
+ureq = { version = "2", features = ["json"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+keyring = { version = "3", optional = true }
+fastrand = "2"
+egui_commonmark = { version = "0.18", features = ["better_syntax_highlighting"] }
+auto-launch = { version = "0.5", optional = true }
+global-hotkey = { version = "0.6", optional = true }
+rusqlite = { version = "0.32", features = ["bundled"] }
+rodio = { version = "0.19", default-features = false, optional = true }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+rfd = { version = "0.15", optional = true }
+
+[dev-dependencies]
+usvg = "0.43"
+resvg = "0.43"
+tiny-skia = "0.11"
+ico = "0.4"
+
+[target.'cfg(target_os = "windows")'.build-dependencies]
+winres = "0.1"
+
+[[example]]
+name = "gen_icons"
+path = "examples/gen_icons.rs"
+
+[package.metadata.bundle]
+name = "Cyber Buddy"
+identifier = "com.cyberbuddy.app"
+short_description = "A cyberpunk desktop pet you can talk to."
+long_description = "Floating, frameless, always-on-top cyberpunk companion with multi-language UI and configurable LLM backend (OpenAI compatible, Anthropic Claude, local rules)."
+category = "public.app-category.entertainment"
+copyright = "Copyright (c) 2026"
+osx_minimum_system_version = "10.13"
+icon = [
+    "../../assets/icons/icon-16.png",
+    "../../assets/icons/icon-32.png",
+    "../../assets/icons/icon-64.png",
+    "../../assets/icons/icon-128.png",
+    "../../assets/icons/icon-256.png",
+    "../../assets/icons/icon-512.png",
+    "../../assets/icons/icon-1024.png",
+]

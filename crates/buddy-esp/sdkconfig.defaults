@@ -1,0 +1,8 @@
+# Cyber Buddy ESP32 — sdkconfig defaults
+# Increase main task stack for Rust
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+# Enable WiFi
+CONFIG_ESP_WIFI_ENABLED=y
+# SPI RAM (PSRAM) for display buffer if available
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_USE_MALLOC=y

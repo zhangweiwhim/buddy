@@ -1,0 +1,128 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            name: macOS-x86_64
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            name: macOS-arm64
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            name: Linux-x86_64
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            name: Windows-x86_64
+
+    name: desktop-${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libx11-dev libxcursor-dev libxrandr-dev libxi-dev \
+            libgl1-mesa-dev libglu1-mesa-dev libasound2-dev \
+            libwayland-dev libxkbcommon-dev libdbus-1-dev libgtk-3-dev
+
+      - name: Build desktop (release)
+        run: cargo build --release -p cyber-buddy --target ${{ matrix.target }}
+
+      - name: Build desktop (no-default-features)
+        run: cargo build -p cyber-buddy --target ${{ matrix.target }} --no-default-features
+
+      - name: Build buddy-core
+        run: cargo build -p buddy-core --target ${{ matrix.target }}
+
+      - name: Build ESP simulator
+        run: cargo build -p buddy-esp --target ${{ matrix.target }}
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyber-buddy-${{ matrix.name }}
+          path: |
+            target/${{ matrix.target }}/release/cyber-buddy
+            target/${{ matrix.target }}/release/cyber-buddy.exe
+
+  build-arm:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: aarch64-unknown-linux-gnu
+            name: Linux-arm64
+          - target: armv7-unknown-linux-gnueabihf
+            name: Linux-armv7
+
+    name: arm-${{ matrix.name }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      - name: Install cross
+        run: cargo install cross --git https://github.com/cross-rs/cross
+
+      - name: Build desktop (release, full features)
+        run: cross build --release --target ${{ matrix.target }} -p cyber-buddy
+
+      - name: Build desktop (embedded features)
+        run: cross build --target ${{ matrix.target }} -p cyber-buddy --no-default-features --features embedded
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyber-buddy-${{ matrix.name }}
+          path: target/${{ matrix.target }}/release/cyber-buddy
+
+  build-esp-sim:
+    name: esp-simulator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build ESP simulator
+        run: cargo build -p buddy-esp
+
+      - name: Run ESP simulator
+        run: cargo run -p buddy-esp

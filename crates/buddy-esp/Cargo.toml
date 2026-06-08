@@ -1,0 +1,27 @@
+[package]
+name = "buddy-esp"
+version = "0.1.0"
+edition = "2021"
+description = "Cyber Buddy for ESP32 — embedded pet on SPI/I2C displays"
+
+# When building for ESP32, use:
+#   cargo +esp build --target xtensa-esp32s3-espidf --release
+# For ESP32-C3 (RISC-V):
+#   cargo build --target riscv32imc-esp-espidf --release
+# For native simulation (development):
+#   cargo build
+
+[features]
+default = ["simulate"]
+simulate = []
+
+[dependencies]
+buddy-core = { path = "../buddy-core", default-features = false }
+
+# ESP-IDF dependencies — only active when targeting ESP
+[target.'cfg(target_os = "espidf")'.dependencies]
+esp-idf-svc = { version = "0.49", features = ["binstart"] }
+esp-idf-hal = "0.44"
+embedded-graphics = "0.8"
+display-interface-spi = "0.5"
+mipidsi = "0.8"

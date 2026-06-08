@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0418"/>
+      <stop offset="100%" stop-color="#180b32"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#00b8e6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- glow halo behind the panel -->
+  <rect x="14" y="14" width="228" height="228" rx="46" ry="46"
+        fill="none" stroke="#00f0ff" stroke-width="2" opacity="0.18"/>
+  <rect x="17" y="17" width="222" height="222" rx="44" ry="44"
+        fill="none" stroke="#00f0ff" stroke-width="2" opacity="0.32"/>
+
+  <!-- main panel -->
+  <rect x="22" y="22" width="212" height="212" rx="40" ry="40"
+        fill="url(#bg)" stroke="#00f0ff" stroke-width="3"/>
+
+  <!-- inner magenta border -->
+  <rect x="29" y="29" width="198" height="198" rx="33" ry="33"
+        fill="none" stroke="#ff3cc8" stroke-width="1" opacity="0.55"/>
+
+  <!-- corner brackets (magenta) -->
+  <g stroke="#ff3cc8" stroke-width="4" stroke-linecap="square" fill="none">
+    <path d="M 44 64 L 44 44 L 64 44"/>
+    <path d="M 192 44 L 212 44 L 212 64"/>
+    <path d="M 212 192 L 212 212 L 192 212"/>
+    <path d="M 64 212 L 44 212 L 44 192"/>
+  </g>
+
+  <!-- scanlines (subtle) -->
+  <g stroke="#00f0ff" stroke-width="0.6" opacity="0.10">
+    <line x1="34" y1="70" x2="222" y2="70"/>
+    <line x1="34" y1="86" x2="222" y2="86"/>
+    <line x1="34" y1="102" x2="222" y2="102"/>
+    <line x1="34" y1="118" x2="222" y2="118"/>
+    <line x1="34" y1="134" x2="222" y2="134"/>
+    <line x1="34" y1="150" x2="222" y2="150"/>
+    <line x1="34" y1="166" x2="222" y2="166"/>
+    <line x1="34" y1="182" x2="222" y2="182"/>
+  </g>
+
+  <!-- top HUD ticks -->
+  <g fill="#00f0ff" opacity="0.6">
+    <rect x="56" y="52" width="10" height="3"/>
+    <rect x="70" y="52" width="10" height="3"/>
+    <rect x="84" y="52" width="10" height="3" fill="#ffdc3c"/>
+    <rect x="98" y="52" width="10" height="3"/>
+    <rect x="112" y="52" width="10" height="3"/>
+    <rect x="126" y="52" width="10" height="3"/>
+    <rect x="140" y="52" width="10" height="3" fill="#ffdc3c"/>
+    <rect x="154" y="52" width="10" height="3"/>
+    <rect x="168" y="52" width="10" height="3"/>
+    <rect x="182" y="52" width="10" height="3"/>
+  </g>
+
+  <!-- eyes (cyber rectangles with pupil dot) -->
+  <g fill="url(#cyan)">
+    <rect x="76" y="100" width="32" height="22" rx="2"/>
+    <rect x="148" y="100" width="32" height="22" rx="2"/>
+  </g>
+  <g fill="#ffffff" opacity="0.8">
+    <rect x="92" y="103" width="6" height="8"/>
+    <rect x="164" y="103" width="6" height="8"/>
+  </g>
+  <!-- eye outer glow -->
+  <g fill="none" stroke="#00f0ff" opacity="0.4" stroke-width="1.5">
+    <rect x="74" y="98" width="36" height="26" rx="3"/>
+    <rect x="146" y="98" width="36" height="26" rx="3"/>
+  </g>
+
+  <!-- mouth: equalizer bars (magenta) -->
+  <g fill="#ff3cc8">
+    <rect x="80" y="158" width="8" height="14"/>
+    <rect x="96" y="152" width="8" height="22"/>
+    <rect x="112" y="148" width="8" height="28"/>
+    <rect x="128" y="146" width="8" height="32"/>
+    <rect x="144" y="148" width="8" height="28"/>
+    <rect x="160" y="152" width="8" height="22"/>
+    <rect x="176" y="158" width="8" height="14"/>
+  </g>
+
+  <!-- bottom label tab -->
+  <rect x="74" y="192" width="108" height="14" rx="3"
+        fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.55"/>
+  <rect x="78" y="196" width="6" height="6" fill="#00f0ff"/>
+  <rect x="172" y="196" width="6" height="6" fill="#ff3cc8"/>
+
+  <!-- accent dot bottom-right -->
+  <circle cx="212" cy="212" r="6" fill="#ff3cc8"/>
+  <circle cx="212" cy="212" r="3" fill="#ffffff" opacity="0.6"/>
+</svg>
